@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="return validateform()">
+       <input type="text" id="UserName" placeholder="Name"/><br><br>
+       <input type="text" id="Email" placeholder="Email"/><br><br>
+       <input type="password" id="Password" placeholder="Password"/><br><br>
+       <input type="date" id="DateOfBirth" placeholder="Date of Birth"/><br><br>
+       <input type="text" id="PhoneNumber" placeholder="Phone Number"/><br><br>
+       <input type="submit" value="Submit"/>
+    </form>
+    <script>
+        function validateform(){
+            var name=document.getElementById("UserName").value;
+            var email=document.getElementById("Email").value;
+            var password=document.getElementById("Password").value;
+            var dob=document.getElementById("DateOfBirth").value;
+            var phone=document.getElementById("PhoneNumber").value;
+
+            var nameex=/^[A-Za-z\s]+$/;
+            var emailex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var passwordex=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            var phoneex=/^\d{10}$/;
+
+            if(!nameex.test(name)){
+                alert("Invalid Name");
+                return false;
+            }
+            if(!emailex.test(email)){
+                alert("Invalid Email");
+                return false;
+            }
+            if(!passwordex.test(password)){
+                alert("Password must be at least 8 characters long and contain both letters and numbers");
+                return false;
+            }
+            if(!dob){
+                alert("Date of Birth is required");
+                return false;
+            }
+            if(!phoneex.test(phone)){
+                alert("Phone Number must be 10 digits");
+                return false;
+            }
+            alert("Form Submitted Successfully!");
+            return true;
+        }
+    </script>
+</body>
+</html>
